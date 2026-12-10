@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Local AI-assistant notes (kept local, never published)
+CLAUDE.md
+AGENTS.md
+.claude/
+docs/HISTORY.md
