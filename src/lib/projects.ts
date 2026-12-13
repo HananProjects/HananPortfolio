@@ -115,7 +115,7 @@ export const PROJECTS: Project[] = [
       "In progress: refactoring into a multi-client platform where each business is a configured client with its own prompts, knowledge base and deployment",
     ],
     results: [
-      { value: "98%", label: "of 1,156 live calls resolved in 22 days (53% by the AI, 44% warm-transferred to staff)" },
+      { value: "1,156", label: "live calls in 22 days: 53% answered end-to-end by the AI, 44% warm-transferred to staff" },
       { value: "92%", label: "lower phone cost: $1,500/mo vendor to ~$110/mo self-hosted" },
       { value: "0.6–1.15s", label: "reply latency on live calls, down from 2.7–3.5s" },
       { value: "340", label: "automated tests guarding answer quality" },
