@@ -15,8 +15,18 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return { title: `${project.name} — Hanan Hussain`, description: project.description }
 }
 
+
+// Long write-ups are stored as one string; split them into short paragraphs
+// (about three sentences each) so the page isn't a single wall of text.
+function toParagraphs(text: string, perParagraph = 3) {
+  const sentences = text.split(/(?<=[.!?])\s+(?=[A-Z])/)
+  const out: string[] = []
+  for (let i = 0; i < sentences.length; i += perParagraph) out.push(sentences.slice(i, i + perParagraph).join(" "))
+  return out
+}
+
 function Label({ children }: { children: React.ReactNode }) {
-  return <h2 className="mb-6 text-xs font-medium uppercase tracking-[0.25em] text-mist/50 sm:text-sm">{children}</h2>
+  return <h2 className="mb-6 text-xs font-medium uppercase tracking-[0.25em] text-mist/65 sm:text-sm">{children}</h2>
 }
 
 export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -92,6 +102,21 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           ))}
         </FadeIn>
 
+        {project.results && project.results.length > 0 && (
+          <section className="mt-20">
+            <Label>Results</Label>
+            {project.resultsNote && <p className="mb-8 max-w-2xl font-light leading-relaxed text-mist/70">{project.resultsNote}</p>}
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+              {project.results.map((r, i) => (
+                <FadeIn key={r.label} delay={i * 0.08} className="rounded-[28px] border border-line bg-white/[0.03] p-6">
+                  <p className={`hero-heading font-black leading-none ${r.value.length > 5 ? "text-2xl sm:text-3xl" : "text-4xl sm:text-5xl"}`}>{r.value}</p>
+                  <p className="mt-3 text-xs font-light uppercase tracking-wider text-mist/70">{r.label}</p>
+                </FadeIn>
+              ))}
+            </div>
+          </section>
+        )}
+
         <section className="mt-20 grid gap-12 md:grid-cols-[1fr_1.4fr] md:gap-16">
           <FadeIn>
             <Label>Overview</Label>
@@ -105,24 +130,15 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           </FadeIn>
           <FadeIn delay={0.1}>
             <Label>The build</Label>
-            <p className="text-base font-light leading-relaxed text-mist/70 sm:text-lg">{project.longDescription}</p>
-          </FadeIn>
-        </section>
-
-        {project.results && project.results.length > 0 && (
-          <section className="mt-20">
-            <Label>Results</Label>
-            {project.resultsNote && <p className="mb-8 max-w-2xl font-light leading-relaxed text-mist/70">{project.resultsNote}</p>}
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-              {project.results.map((r, i) => (
-                <FadeIn key={r.label} delay={i * 0.08} className="rounded-[28px] border border-line bg-white/[0.03] p-6">
-                  <p className="hero-heading text-4xl font-black leading-none sm:text-5xl">{r.value}</p>
-                  <p className="mt-3 text-xs font-light uppercase tracking-wider text-mist/60">{r.label}</p>
-                </FadeIn>
+            <div className="space-y-5">
+              {toParagraphs(project.longDescription).map((para, i) => (
+                <p key={i} className="text-base font-light leading-relaxed text-mist/85 sm:text-lg">
+                  {para}
+                </p>
               ))}
             </div>
-          </section>
-        )}
+          </FadeIn>
+        </section>
 
         <section className="mt-20">
           <Label>Highlights</Label>
@@ -130,7 +146,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             {project.highlights.map((h, i) => (
               <FadeIn as="li" key={i} delay={Math.min(i * 0.05, 0.3)} className="flex gap-6 border-b border-line py-6 sm:gap-10">
                 <span className="hero-heading shrink-0 text-2xl font-black tabular-nums sm:text-4xl">{String(i + 1).padStart(2, "0")}</span>
-                <span className="pt-1 font-light leading-relaxed text-mist/80 sm:text-lg">{h}</span>
+                <span className="pt-1 font-light leading-relaxed text-mist/90 sm:text-lg">{h}</span>
               </FadeIn>
             ))}
           </ul>
