@@ -27,9 +27,9 @@ export const PROJECTS: Project[] = [
     period: "2026",
     logo: "/projects/munova/logo.png",
     description:
-      "Munova Solutions is my Saskatoon company building custom software and AI for businesses: web apps, internal tools, AI phone agents and automation. This is its public website, a motion-driven Next.js site with a full SEO build and a working contact form, live at munovasolutions.ca.",
+      "Munova Solutions is my company building custom software and AI for businesses: web apps, internal tools, AI phone agents and automation. This is its public website, a motion-driven Next.js site with a full SEO build and a working contact form, live at munovasolutions.ca.",
     longDescription:
-      "Munova Solutions is the company I run client work through, based in Saskatoon. It builds custom web apps and internal tools, AI automation, AI phone agents, business dashboards and ongoing support, working with a client from the first call through launch. The website is a Next.js 16 and Tailwind v4 site with a full-screen logo hero whose accent triangle flips on a timer, Lenis smooth scrolling, and a scroll-linked process timeline where a coral marker rides a gradient rail and each of four steps lights up with its own CSS mini-scene. A looping illustrated phone-call demo, clearly labelled as an example, shows what an AI receptionist call looks like without making any client claims. Search was planned as a build, not an afterthought: a services hub plus five service pages driven from one content file, per-page canonical and Open Graph metadata, ProfessionalService, Service and BreadcrumbList JSON-LD, a generated Open Graph image from the real logo, a sitemap, and a permanent redirect from www to the apex domain after finding www was serving a duplicate site. The contact form is a server action that validates input, silently drops honeypot hits, and sends the enquiry through Resend over plain fetch with a domain-verified sender, storing nothing on the site. Every animation honours prefers-reduced-motion, content is visible without JavaScript, and the site was checked at desktop and 390px mobile widths for overflow and console errors.",
+      "Munova Solutions is the company I run client work through, serving businesses across Saskatchewan and Alberta. It builds custom web apps and internal tools, AI automation, AI phone agents, business dashboards and ongoing support, working with a client from the first call through launch. The website is a Next.js 16 and Tailwind v4 site with a full-screen logo hero whose accent triangle flips on a timer, Lenis smooth scrolling, and a scroll-linked process timeline where a coral marker rides a gradient rail and each of four steps lights up with its own CSS mini-scene. A looping illustrated phone-call demo, clearly labelled as an example, shows what an AI receptionist call looks like without making any client claims. Search was planned as a build, not an afterthought: a services hub plus five service pages driven from one content file, per-page canonical and Open Graph metadata, ProfessionalService, Service and BreadcrumbList JSON-LD, a generated Open Graph image from the real logo, a sitemap, and a permanent redirect from www to the apex domain after finding www was serving a duplicate site. The contact form is a server action that validates input, silently drops honeypot hits, and sends the enquiry through Resend over plain fetch with a domain-verified sender, storing nothing on the site. Every animation honours prefers-reduced-motion, content is visible without JavaScript, and the site was checked at desktop and 390px mobile widths for overflow and console errors.",
     highlights: [
       "Live at munovasolutions.ca on Vercel with GitHub auto-deploy, custom domain, and a Google Workspace mailbox on the same domain",
       "Scroll-linked process timeline with per-step CSS mini-scenes, plus a looping illustrated AI phone-call demo labelled as an example",
@@ -114,6 +114,13 @@ export const PROJECTS: Project[] = [
       "Operations tooling for the client: flagged-answer review loop, caller memory by phone number, and vendor cost tracking synced from Telnyx, Deepgram and Cartesia billing APIs",
       "In progress: refactoring into a multi-client platform where each business is a configured client with its own prompts, knowledge base and deployment",
     ],
+    results: [
+      { value: "98%", label: "of 1,156 live calls resolved in 22 days (53% by the AI, 44% warm-transferred to staff)" },
+      { value: "92%", label: "lower phone cost: $1,500/mo vendor to ~$110/mo self-hosted" },
+      { value: "0.6–1.15s", label: "reply latency on live calls, down from 2.7–3.5s" },
+      { value: "340", label: "automated tests guarding answer quality" },
+    ],
+    resultsNote: "Measured on the production system serving all seven clubs.",
     tech: ["Python", "LiveKit Agents", "Deepgram Nova-3", "Anthropic Claude Haiku", "Cartesia Sonic", "PostgreSQL", "Flask", "Telnyx", "Docker", "AWS Lightsail"],
     github: "#",
     live: "#",

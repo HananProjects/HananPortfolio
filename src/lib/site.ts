@@ -2,9 +2,11 @@
 
 export const PROFILE = {
   name: "Hanan Hussain",
+  siteUrl: "https://www.hananhussain.com",
   firstName: "Hanan",
   role: "Computer Engineer & Founder",
-  location: "Saskatchewan & Alberta, Canada",
+  location: "Calgary, AB, Canada",
+  availability: "Open to software, AI/automation and embedded roles",
   email: "hanan@hananhussain.com",
   phone: "306-444-1025",
   phoneHref: "tel:3064441025",
@@ -19,13 +21,13 @@ export const HERO_TAGLINE =
   "a computer engineer and founder building software, ai and hardware that people actually use"
 
 export const ABOUT_TEXT =
-  "I'm a Computer Engineering graduate from the University of Saskatchewan and the founder of Munova, a Saskatoon company building custom software and AI for businesses. I work across the whole stack, from web platforms and AI phone agents to low-latency C++ and offline hardware, and I care most about software that real people rely on every day. Let's build something that lasts."
+  "I'm a Computer Engineering graduate from the University of Saskatchewan and the founder of Munova, a company building custom software and AI for businesses across Saskatchewan and Alberta. I work across the whole stack, from web platforms and AI phone agents to low-latency C++ and offline hardware, and I care most about software that real people rely on every day. Let's build something that lasts."
 
 export const ABOUT_BADGES = [
   { kicker: "Founder", title: "Munova Solutions" },
   { kicker: "Specialty", title: "AI Voice Agents" },
   { kicker: "B.Sc. Computer Eng.", title: "USask, 2026" },
-  { kicker: "Working across", title: "SK & AB, Canada" },
+  { kicker: "Based in", title: "Calgary, AB" },
 ]
 
 export const SERVICES = [
@@ -99,11 +101,11 @@ export type Featured = {
 export const FEATURED: Featured[] = [
   {
     slug: "motion-fitness-ai-caller",
-    category: "Client · AI Voice",
+    category: "Client · AI Voice · 7 gyms",
     title: "Motion Fitness AI Caller",
     tiles: [
-      { kind: "stat", value: "7", label: "gym locations answered by one AI line" },
-      { kind: "stat", value: "~2¢", label: "per call, down from ~5¢ with verified prompt caching" },
+      { kind: "stat", value: "98%", label: "of 1,156 live calls resolved in 22 days" },
+      { kind: "stat", value: "92%", label: "lower phone cost: $1,500/mo to ~$110/mo" },
       {
         kind: "flow",
         title: "Voice pipeline",

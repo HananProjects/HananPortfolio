@@ -42,7 +42,7 @@ export function Archive() {
           </h2>
         </FadeIn>
         <FadeIn delay={0.1}>
-          <p className="mt-4 max-w-xl text-sm font-light uppercase tracking-widest text-mist/60 sm:text-base">
+          <p className="mt-4 max-w-xl text-sm font-light uppercase tracking-widest text-mist/80 sm:text-base">
             {PROJECTS.length} builds across client work, startups, research and hardware. Pick a technology to filter.
           </p>
         </FadeIn>

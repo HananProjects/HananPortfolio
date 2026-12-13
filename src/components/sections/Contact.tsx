@@ -41,6 +41,9 @@ export function Contact() {
             <span className="pulse-dot size-2 rounded-full bg-[#3fb950]" />
             Available for opportunities
           </p>
+          <p className="mt-3 text-sm font-light tracking-wide text-mist/70 sm:text-base">
+            {PROFILE.availability} · {PROFILE.location.replace(", Canada", "")}
+          </p>
         </FadeIn>
         <FadeIn delay={0.1} y={40}>
           <h2
@@ -84,7 +87,7 @@ export function Contact() {
         </FadeIn>
       </div>
 
-      <footer className="relative mx-auto mt-24 flex max-w-6xl flex-col items-center justify-between gap-3 border-t border-line pt-8 text-xs font-light uppercase tracking-widest text-mist/45 sm:flex-row">
+      <footer className="relative mx-auto mt-24 flex max-w-6xl flex-col items-center justify-between gap-3 border-t border-line pt-8 text-xs font-light uppercase tracking-widest text-mist/60 sm:flex-row">
         <span>© {new Date().getFullYear()} {PROFILE.name}</span>
         <span className="flex items-center gap-1.5">
           <MapPin className="size-3.5" /> {PROFILE.location}

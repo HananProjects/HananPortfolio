@@ -28,7 +28,7 @@ export function Work() {
         </h2>
       </FadeIn>
       <FadeIn delay={0.1}>
-        <p className="mx-auto mt-6 max-w-md text-center text-sm font-light uppercase tracking-widest text-mist/60 sm:text-base">
+        <p className="mx-auto mt-6 max-w-md text-center text-sm font-light uppercase tracking-widest text-mist/80 sm:text-base">
           Four builds I&apos;m proudest of. The full list is further down.
         </p>
       </FadeIn>
