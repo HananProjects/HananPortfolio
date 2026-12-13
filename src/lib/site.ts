@@ -104,7 +104,7 @@ export const FEATURED: Featured[] = [
     category: "Client · AI Voice · 7 gyms",
     title: "Motion Fitness AI Caller",
     tiles: [
-      { kind: "stat", value: "98%", label: "of 1,156 live calls resolved in 22 days" },
+      { kind: "stat", value: "1,156", label: "live calls in 22 days, 53% answered by the AI" },
       { kind: "stat", value: "92%", label: "lower phone cost: $1,500/mo to ~$110/mo" },
       {
         kind: "flow",
